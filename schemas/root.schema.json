@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.nclr.invalid/v1/root.schema.json",
+  "title": "NCLR Registry v1 root",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1900000,
+      "pattern": "^[A-Za-z0-9_-]+(?![\\s\\S])"
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 86,
+      "pattern": "^[A-Za-z0-9_-]{86}(?![\\s\\S])"
+    }
+  },
+  "required": [
+    "payload",
+    "signature"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.nclr.invalid/v1/root-payload.schema.json",
+  "title": "NCLR Registry v1 root-payload",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "revision": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/revision"
+    },
+    "generatedAt": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/timestamp"
+    },
+    "catalog": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/descriptor"
+    },
+    "catalogJson": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/descriptor"
+    },
+    "revocations": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/descriptor"
+    },
+    "mods": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/projectId"
+      },
+      "additionalProperties": {
+        "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/descriptor"
+      },
+      "maxProperties": 1024
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "revision",
+    "generatedAt",
+    "catalog",
+    "catalogJson",
+    "revocations",
+    "mods"
+  ],
+  "additionalProperties": false
+}

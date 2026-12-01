@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.nclr.invalid/v1/trusted-origins.schema.json",
+  "title": "NCLR Registry v1 trusted-origins",
+  "type": "object",
+  "properties": {
+    "fileMirrors": {
+      "type": "array",
+      "items": {
+        "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/url"
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "mediaOrigins": {
+      "type": "array",
+      "items": {
+        "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/url"
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "fileMirrors",
+    "mediaOrigins"
+  ],
+  "additionalProperties": false
+}

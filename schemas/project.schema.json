@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.nclr.invalid/v1/project.schema.json",
+  "title": "NCLR Registry v1 project",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/projectId"
+    },
+    "internalId": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/internalId"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "description": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 24000
+    },
+    "type": {
+      "const": "mod",
+      "default": "mod"
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/person"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "maintainers": {
+      "type": "array",
+      "items": {
+        "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/person"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "uniqueItems": true,
+      "contains": {
+        "type": "object",
+        "required": [
+          "githubId"
+        ]
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/projectId"
+      },
+      "maxItems": 16,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "icon": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/image"
+    },
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/screenshot"
+      },
+      "maxItems": 16,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sourceUrl": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/url"
+    },
+    "issuesUrl": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/url"
+    },
+    "status": {
+      "enum": [
+        "published",
+        "unlisted"
+      ]
+    },
+    "createdAt": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/timestamp"
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "$ref": "https://registry.nclr.invalid/v1/version.schema.json"
+      },
+      "maxItems": 256,
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "id",
+    "internalId",
+    "name",
+    "summary",
+    "description",
+    "type",
+    "authors",
+    "maintainers",
+    "categories",
+    "tags",
+    "license",
+    "screenshots",
+    "status",
+    "createdAt",
+    "updatedAt",
+    "versions"
+  ],
+  "additionalProperties": false
+}

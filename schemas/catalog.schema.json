@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.nclr.invalid/v1/catalog.schema.json",
+  "title": "NCLR Registry v1 catalog",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "revision": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/revision"
+    },
+    "categories": {
+      "$ref": "https://registry.nclr.invalid/v1/categories.schema.json"
+    },
+    "mods": {
+      "type": "array",
+      "items": {
+        "$ref": "https://registry.nclr.invalid/v1/project.schema.json"
+      },
+      "maxItems": 1024,
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "revision",
+    "categories",
+    "mods"
+  ],
+  "additionalProperties": false
+}

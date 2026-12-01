@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.nclr.invalid/v1/revocations.schema.json",
+  "title": "NCLR Registry v1 revocations",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "revocations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/projectId"
+          },
+          "version": {
+            "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/version"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "revokedAt": {
+            "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/timestamp"
+          }
+        },
+        "required": [
+          "projectId",
+          "reason",
+          "revokedAt"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 4096,
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "revocations"
+  ],
+  "additionalProperties": false
+}

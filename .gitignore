@@ -1,0 +1,11 @@
+.venv/
+.cache/
+__pycache__/
+target/
+/index-output/
+.publish.lock
+*.hmod
+*.pem
+*.key
+*.p8
+.env

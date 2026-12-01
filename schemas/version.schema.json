@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.nclr.invalid/v1/version.schema.json",
+  "title": "NCLR Registry v1 version",
+  "type": "object",
+  "properties": {
+    "version": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/version"
+    },
+    "gameVersions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 48,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,47}(?![\\s\\S])"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "apiVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16,
+      "pattern": "^[0-9]+\\.[0-9]+(?![\\s\\S])"
+    },
+    "wasm": {
+      "type": "object",
+      "properties": {
+        "sha512": {
+          "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/sha512"
+        },
+        "toolchain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "side": {
+          "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/side"
+        },
+        "builtWith": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "memoryMiB": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "linked": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/internalId"
+          },
+          "additionalProperties": {
+            "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/sha512"
+          },
+          "maxProperties": 64
+        }
+      },
+      "required": [
+        "sha512",
+        "toolchain",
+        "side"
+      ],
+      "additionalProperties": false
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ios",
+          "ipados",
+          "macos",
+          "windows",
+          "linux",
+          "android"
+        ]
+      },
+      "maxItems": 6,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "registries"
+        ]
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/projectId"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "kind": {
+            "enum": [
+              "required",
+              "optional"
+            ]
+          },
+          "side": {
+            "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/side"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 64,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/projectId"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "kind": {
+            "enum": [
+              "incompatible",
+              "discouraged"
+            ]
+          },
+          "side": {
+            "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/side"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 64,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "channel": {
+      "enum": [
+        "stable",
+        "beta",
+        "alpha"
+      ]
+    },
+    "changelog": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 16000
+    },
+    "file": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}(?![\\s\\S])"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,114}\\.hmod(?![\\s\\S])"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 22,
+          "maximum": 33554432
+        },
+        "sha256": {
+          "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/sha256"
+        },
+        "url": {
+          "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/url"
+        },
+        "mirrors": {
+          "type": "array",
+          "items": {
+            "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/image"
+          },
+          "maxItems": 8,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "size",
+        "sha256",
+        "url",
+        "mirrors"
+      ],
+      "additionalProperties": false
+    },
+    "publishedAt": {
+      "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "version",
+    "gameVersions",
+    "apiVersion",
+    "wasm",
+    "platforms",
+    "capabilities",
+    "dependencies",
+    "conflicts",
+    "channel",
+    "changelog",
+    "file",
+    "publishedAt"
+  ],
+  "additionalProperties": false
+}

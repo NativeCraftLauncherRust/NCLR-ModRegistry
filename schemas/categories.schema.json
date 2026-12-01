@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.nclr.invalid/v1/categories.schema.json",
+  "title": "NCLR Registry v1 categories",
+  "type": "array",
+  "items": {
+    "$ref": "https://registry.nclr.invalid/v1/common.schema.json#/$defs/category"
+  },
+  "maxItems": 256,
+  "minItems": 0,
+  "uniqueItems": true
+}
